@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- The quiz (Kviz) connection is gone: `POST /_dartchat/v1/quiz/token`, `POST /_dartchat/v1/quiz/whoami` and the option `quiz_api_key` are removed. The quiz can no longer sign people in with Dart Chat. Nothing else changes.
+
 ## 0.26.1
 
 - The chat server's own web pages under `/_continuwuity/` (welcome page, account sign-in and sign-up) are closed. They went around the invitation codes, circles and the wrong-code limit, and the apps never use them.

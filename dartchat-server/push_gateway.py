@@ -306,7 +306,12 @@ def fcm_message(push_key, data, app_id=""):
     """
     message = {"token": push_key, "data": data}
     if not is_iphone(app_id):
-        message["android"] = {"priority": "high"}
+        # "All read" only removes a notification. Android lowers the
+        # priority of an app whose urgent wake-ups often show nothing, which
+        # made new-message wake-ups arrive late or not at all, so this one
+        # goes as a normal one.
+        all_read = data.get("unread") == "0" and data.get("kind") not in NOTICES
+        message["android"] = {"priority": "normal" if all_read else "high"}
         return {"message": message}
     try:
         unread = max(0, int(data.get("unread", "0")))

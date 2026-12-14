@@ -10,6 +10,13 @@ def test_android_gets_a_silent_high_priority_wake_up():
     assert message == {"token": "tok", "data": DATA, "android": {"priority": "high"}}
 
 
+def test_android_all_read_goes_as_a_normal_wake_up():
+    message = fcm_message("tok", {"unread": "0"}, "com.dartvejder.dartchat.android")["message"]
+    assert message["android"] == {"priority": "normal"}
+    joined = fcm_message("tok", {"unread": "0", "kind": "joined"}, "x.android")["message"]
+    assert joined["android"] == {"priority": "high"}
+
+
 def test_unknown_app_is_treated_like_android():
     assert "android" in fcm_message("tok", DATA)["message"]
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1
+
+- Android phones get "all read" wake-ups (which only remove a notification) as normal instead of urgent. Android lowers the priority of apps whose urgent wake-ups often show nothing, which could make new-message notifications arrive late or not at all. New messages and the owner's notices stay urgent.
+
 ## 0.27.0
 
 - The quiz (Kviz) connection is gone: `POST /_dartchat/v1/quiz/token`, `POST /_dartchat/v1/quiz/whoami` and the option `quiz_api_key` are removed. The quiz can no longer sign people in with Dart Chat. Nothing else changes.

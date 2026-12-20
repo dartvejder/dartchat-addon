@@ -602,6 +602,47 @@ def get_status(handler, body):
     }
 
 
+OPTIONS_FILE = os.environ.get("DARTCHAT_OPTIONS_FILE", "/data/options.json")
+
+# The lowest app build that may still be used, per platform, from the add-on
+# options. Read each time from the options file so a new number counts as soon
+# as the owner saves it, without a restart. 0 or empty means no limit.
+VERSION_OPTIONS = {
+    "MIN_ANDROID": "min_android",
+    "MIN_IOS": "min_ios",
+    "MIN_DESKTOP": "min_desktop",
+}
+
+
+def read_options():
+    try:
+        with open(OPTIONS_FILE, encoding="utf-8") as file:
+            options = json.load(file)
+    except (OSError, ValueError):
+        return {}
+    return options if isinstance(options, dict) else {}
+
+
+def lowest_build(value):
+    if isinstance(value, bool):
+        return 0
+    try:
+        number = int(str(value).strip() or 0)
+    except ValueError:
+        return 0
+    return number if 0 < number < 1_000_000 else 0
+
+
+def get_version(handler, body):
+    """Mandatory update: the apps ask on start, before anyone signs in."""
+    options = read_options()
+    answer = {key: lowest_build(options.get(name)) for key, name in VERSION_OPTIONS.items()}
+    answer["ANDROID_LINK"] = options.get("app_link") or APP_LINK
+    answer["IOS_LINK"] = options.get("iphone_link") or IPHONE_LINK
+    answer["DESKTOP_LINK"] = WEB_LINK
+    return answer
+
+
 def register(handler, body):
     address = handler.caller_address()
     if limiter.blocked(address):
@@ -3171,6 +3212,7 @@ def report_problem(handler, body):
 
 ROUTES = [
     ("GET", re.compile(r"/status"), get_status),
+    ("GET", re.compile(r"/verzija"), get_version),
     ("POST", re.compile(r"/register"), register),
     ("GET", re.compile(r"/admin/invites"), list_invites),
     ("POST", re.compile(r"/admin/invites"), create_invite),

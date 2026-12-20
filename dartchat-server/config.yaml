@@ -1,5 +1,5 @@
 name: Dart Chat Server
-version: "0.27.1"
+version: "0.28.0"
 slug: dartchat_server
 description: Private end-to-end encrypted chat server for Dart Chat
 url: https://github.com/dartvejder/dartchat-addon
@@ -29,6 +29,9 @@ options:
   app_link: ""
   iphone_link: "https://testflight.apple.com/join/mndgn6db"
   web_link: "https://web.dartchat.trade"
+  min_android: 0
+  min_ios: 0
+  min_desktop: 0
   max_upload_mb: 20
   log_level: info
   group_bot_name: "Dart Bot"
@@ -73,6 +76,9 @@ schema:
   app_link: str?
   iphone_link: str?
   web_link: str?
+  min_android: int(0,)?
+  min_ios: int(0,)?
+  min_desktop: int(0,)?
   max_upload_mb: int(1,100)
   log_level: list(error|warn|info|debug)
   group_bot_name: str?

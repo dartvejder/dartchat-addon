@@ -15,6 +15,7 @@ content.
 | `invite_email_from` | Sender of invitation emails, for example `Dart Chat <invites@example.com>`. Empty uses `invites@` your domain. |
 | `app_link` | Optional link, put in invitation emails, to where Android friends install the app (Google Play). |
 | `iphone_link` | Where iPhone friends get the app, like a public TestFlight link. |
+| `min_android`, `min_ios`, `min_desktop` | Mandatory update: the lowest app build that may still be used on Android, iPhone, and Windows/Linux. Build 250 is version 1.250. 0 means no limit. An older app shows "Update Dart Chat" and cannot be used until it is updated. Raise a number only after the new version has reached your own phone (Play and TestFlight can be late). The apps read it from `/_dartchat/v1/verzija`. |
 | `web_link` | Address of the web app, like `https://web.dartchat.trade`. Invitations then get a web button, Windows and Linux buttons, and one smart link (`<web_link>/join.html#CODE`) that shows each phone the right steps. |
 | `max_upload_mb` | Largest photo or file upload, in megabytes. Default 20. |
 | `log_level` | How much the server logs: `error`, `warn`, `info` or `debug`. |

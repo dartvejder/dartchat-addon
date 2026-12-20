@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.0
+
+- Mandatory app version. New options `min_android`, `min_ios` and `min_desktop` (Windows and Linux): the lowest app build that may still be used, on the same scale as the version (1.250 is build 250). 0 means no limit. `GET /_dartchat/v1/verzija` (no sign-in) answers `MIN_ANDROID`, `MIN_IOS`, `MIN_DESKTOP`, `ANDROID_LINK`, `IOS_LINK` and `DESKTOP_LINK`. An app below its limit shows an "Update Dart Chat" screen until it is updated. The numbers are read from the options file on every request; restart the add-on after saving to be sure the new number is used. Raise a limit only after the new version has reached the phones (Play and TestFlight can be late).
+
 ## 0.27.1
 
 - Android phones get "all read" wake-ups (which only remove a notification) as normal instead of urgent. Android lowers the priority of apps whose urgent wake-ups often show nothing, which could make new-message notifications arrive late or not at all. New messages and the owner's notices stay urgent.
